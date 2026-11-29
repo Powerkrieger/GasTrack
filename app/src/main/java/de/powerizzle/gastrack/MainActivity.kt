@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -63,10 +64,10 @@ fun GasTrackApp(
 ) {
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState(pageCount = { 3 })
-    var detailEntryId by remember { mutableStateOf<String?>(null) }
-    var showSettings by remember { mutableStateOf(false) }
+    var detailEntryId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
     // Bumped whenever the entry set changes so Stats/History reload on their next composition.
-    var historyRefreshTrigger by remember { mutableStateOf(0) }
+    var historyRefreshTrigger by rememberSaveable { mutableStateOf(0) }
 
     when {
         showSettings -> Scaffold(modifier = Modifier.fillMaxSize()) { padding ->

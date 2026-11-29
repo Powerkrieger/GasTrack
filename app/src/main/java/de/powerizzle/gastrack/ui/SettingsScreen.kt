@@ -28,6 +28,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,8 +59,8 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
-    var serverUrl by remember { mutableStateOf(syncService.serverUrl) }
-    var apiKey by remember { mutableStateOf(syncService.apiKey) }
+    var serverUrl by rememberSaveable { mutableStateOf(syncService.serverUrl) }
+    var apiKey by rememberSaveable { mutableStateOf(syncService.apiKey) }
     var statusMessage by remember { mutableStateOf("") }
     var isSyncing by remember { mutableStateOf(false) }
     var entryCount by remember { mutableStateOf(0) }
